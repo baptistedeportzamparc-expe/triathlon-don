@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cagnotte Triathlon - Performance Multiplicateur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --association-1: #3498db;
+            --association-2: #9b59b6;
+            --association-3: #1abc9c;
+            --association-4: #f39c12;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            color: var(--secondary);
+        }
+        
+        .multiplier-info {
+            text-align: center;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .multiplier-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+        
+        .time-input-section {
+            margin-top: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .time-display {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        .donation-section {
+            text-align: center;
+        }
+        
+        .donation-amount {
+            font-size: 2.5rem;
+            color: var(--success);
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent), #c0392b);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            margin-top: 10px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .multiplier-explanation {
+            margin-top: 40px;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .multiplier-explanation h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .multiplier-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .multiplier-table th, .multiplier-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .multiplier-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .multiplier-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .multiplier-table tr:hover {
+            background-color: #f1f7fd;
+        }
+        
+        .multiplier-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .badge-low {
+            background-color: #ffeaa7;
+            color: #e17055;
+        }
+        
+        .badge-medium {
+            background-color: #a29bfe;
+            color: white;
+        }
+        
+        .badge-high {
+            background-color: #55efc4;
+            color: #00b894;
+        }
+        
+        .badge-max {
+            background-color: #fd79a8;
+            color: #e84393;
+        }
+        
+        .donors-list {
+            margin-top: 40px;
+        }
+        
+        .donors-list h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .donor-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background-color: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .donor-name {
+            font-weight: 600;
+        }
+        
+        .donor-amount {
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .time-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .time-category {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .time-category:hover {
+            border-color: var(--secondary);
+            background-color: #eef7ff;
+        }
+        
+        .time-category.selected {
+            border-color: var(--accent);
+            background-color: #ffeaea;
+        }
+        
+        .time-category h4 {
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .info-note {
+            background-color: #e8f4fc;
+            border-left: 4px solid var(--secondary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* Nouvelles styles pour les associations */
+        .association-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        @media (max-width: 576px) {
+            .association-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .association-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .association-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .association-option.selected {
+            border-color: var(--accent);
+            background-color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .association-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .association-1 .association-icon {
+            background-color: var(--association-1);
+        }
+        
+        .association-2 .association-icon {
+            background-color: var(--association-2);
+        }
+        
+        .association-3 .association-icon {
+            background-color: var(--association-3);
+        }
+        
+        .association-4 .association-icon {
+            background-color: var(--association-4);
+        }
+        
+        .association-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .association-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .association-link {
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent), #c0392b);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .association-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+        }
+        
+        .donation-calc {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .donation-calc p {
+            margin-bottom: 10px;
+        }
+        
+        .donation-amount-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .association-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <h1>Cagnotte Triathlon Performance</h1>
+            <p class="subtitle">Soutenez mon défi et multipliez votre don selon mon temps à l'arrivée ! Plus je serai rapide, plus votre don sera multiplié (de 1.25x à 3x).</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Section du multiplicateur et du temps -->
+            <div class="card">
+                <h2><i class="fas fa-running"></i> Mon Performance & Multiplicateur</h2>
+                
+                <div class="multiplier-info">
+                    <p>Multiplicateur actuel basé sur le temps estimé:</p>
+                    <div class="multiplier-display" id="multiplierDisplay">2.00x</div>
+                    <p>Votre don sera multiplié par cette valeur après la course</p>
+                </div>
+                
+                <div class="time-input-section">
+                    <p><strong>Je mettrai mon temps réel ici après la course :</strong></p>
+                    
+                    <div class="input-group">
+                        <label for="hours">Heures</label>
+                        <input type="number" id="hours" min="0" max="10" value="1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="minutes">Minutes</label>
+                        <input type="number" id="minutes" min="0" max="59" value="30">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="seconds">Secondes</label>
+                        <input type="number" id="seconds" min="0" max="59" value="0">
+                    </div>
+                    
+                    <div class="time-categories">
+                        <div class="time-category" data-hours="1" data-minutes="20" data-seconds="0">
+                            <h4>Performance Élite</h4>
+                            <p>1h20 - 1h30</p>
+                            <div class="multiplier-badge badge-max">3.00x</div>
+                        </div>
+                        <div class="time-category" data-hours="1" data-minutes="35" data-seconds="0">
+                            <h4>Très Bon</h4>
+                            <p>1h30 - 1h40</p>
+                            <div class="multiplier-badge badge-high">2.25x</div>
+                        </div>
+                        <div class="time-category" data-hours="1" data-minutes="45" data-seconds="0">
+                            <h4>Bon</h4>
+                            <p>1h40 - 1h50</p>
+                            <div class="multiplier-badge badge-medium">1.75x</div>
+                        </div>
+                        <div class="time-category" data-hours="2" data-minutes="0" data-seconds="0">
+                            <h4>Standard</h4>
+                            <p>1h50+</p>
+                            <div class="multiplier-badge badge-low">1.25x</div>
+                        </div>
+                    </div>
+                    
+                    <button id="updateTimeBtn" class="cta-button" style="width: 100%; margin-top: 20px; background: linear-gradient(to right, var(--secondary), #2980b9);">
+                        <i class="fas fa-clock"></i> Mettre à jour le temps
+                    </button>
+                    
+                    <div class="time-display hidden" id="finalTimeDisplay">
+                        Temps final: <span id="finalTime">1h30</span> • Multiplicateur: <span id="finalMultiplier">2.00x</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section de don avec choix d'association -->
+            <div class="card donation-section">
+                <h2><i class="fas fa-donate"></i> Je souhaite faire un don pour :</h2>
+                <p>Sélectionnez une association ci-dessous pour soutenir sa cause :</p>
+                
+                <div class="association-options">
+                    <div class="association-option association-1 selected" data-association="1">
+                        <div class="association-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <div class="association-name">Association Cardiaque</div>
+                        <div class="association-desc">Soutien à la recherche sur les maladies cardiovasculaires</div>
+                        <a href="https://lydia-app.com/pot/123456" target="_blank" class="association-link" id="link-assoc-1">
+                            <i class="fas fa-external-link-alt"></i> Donner via Lydia
+                        </a>
+                    </div>
+                    
+                    <div class="association-option association-2" data-association="2">
+                        <div class="association-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="association-name">Enfants en Difficulté</div>
+                        <div class="association-desc">Aide aux enfants défavorisés et à leur éducation</div>
+                        <a href="https://lydia-app.com/pot/789012" target="_blank" class="association-link" id="link-assoc-2">
+                            <i class="fas fa-external-link-alt"></i> Donner via Lydia
+                        </a>
+                    </div>
+                    
+                    <div class="association-option association-3" data-association="3">
+                        <div class="association-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="association-name">Protection de l'Environnement</div>
+                        <div class="association-desc">Préservation des espaces naturels et biodiversité</div>
+                        <a href="https://lydia-app.com/pot/345678" target="_blank" class="association-link" id="link-assoc-3">
+                            <i class="fas fa-external-link-alt"></i> Donner via Lydia
+                        </a>
+                    </div>
+                    
+                    <div class="association-option association-4" data-association="4">
+                        <div class="association-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="association-name">Refuge Animalier</div>
+                        <div class="association-desc">Soins et protection des animaux abandonnés</div>
+                        <a href="https://lydia-app.com/pot/901234" target="_blank" class="association-link" id="link-assoc-4">
+                            <i class="fas fa-external-link-alt"></i> Donner via Lydia
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="donation-calc">
+                    <p>Votre don de <input type="number" id="donationAmount" class="donation-amount-input" value="20" min="1" max="1000" step="1"> €</p>
+                    <p>pourrait devenir :</p>
+                    <div class="donation-amount" id="potentialDonation">40.00€</div>
+                    <p>après application du multiplicateur (<span id="currentMultiplier">2.00</span>x)</p>
+                </div>
+                
+                <div class="info-note">
+                    <p><i class="fas fa-info-circle"></i> <strong>Important :</strong> Le multiplicateur sera déterminé après la course en fonction de mon temps réel. Le montant final sera versé à l'association choisie.</p>
+                </div>
+                
+                <div id="selected-association-info" class="info-note" style="background-color: #e8f6f3; border-left-color: var(--association-3);">
+                    <p><i class="fas fa-check-circle"></i> <strong>Association sélectionnée :</strong> <span id="selected-association-name">Association Cardiaque</span></p>
+                    <p>Cliquez sur le bouton "Donner via Lydia" ci-dessus pour accéder à la cagnotte spécifique.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tableau des multiplicateurs -->
+        <div class="multiplier-explanation">
+            <h3><i class="fas fa-chart-line"></i> Tableau des multiplicateurs</h3>
+            <p>Voici comment votre don sera multiplié en fonction de mon temps final :</p>
+            
+            <table class="multiplier-table">
+                <thead>
+                    <tr>
+                        <th>Temps de course</th>
+                        <th>Niveau de performance</th>
+                        <th>Multiplicateur</th>
+                        <th>Exemple : Don de 20€</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Moins de 1h30</td>
+                        <td><span class="multiplier-badge badge-max">Performance Élite</span></td>
+                        <td><strong>3.00x</strong></td>
+                        <td><strong>60.00€</strong></td>
+                    </tr>
+                    <tr>
+                        <td>1h30 - 1h40</td>
+                        <td><span class="multiplier-badge badge-high">Très Bon</span></td>
+                        <td><strong>2.25x</strong></td>
+                        <td><strong>45.00€</strong></td>
+                    </tr>
+                    <tr>
+                        <td>1h40 - 1h50</td>
+                        <td><span class="multiplier-badge badge-medium">Bon</span></td>
+                        <td><strong>1.75x</strong></td>
+                        <td><strong>35.00€</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Plus de 1h50</td>
+                        <td><span class="multiplier-badge badge-low">Standard</span></td>
+                        <td><strong>1.25x</strong></td>
+                        <td><strong>25.00€</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Liste des donateurs (exemple) -->
+        <div class="donors-list">
+            <h3><i class="fas fa-users"></i> Derniers donateurs</h3>
+            <div class="donor-item">
+                <div class="donor-name">Marie L.</div>
+                <div class="donor-amount">25€ → pourrait devenir <span id="donor1Amount">50.00€</span> pour <span class="association-badge" style="color: var(--association-1);">Association Cardiaque</span></div>
+            </div>
+            <div class="donor-item">
+                <div class="donor-name">Pierre D.</div>
+                <div class="donor-amount">15€ → pourrait devenir <span id="donor2Amount">30.00€</span> pour <span class="association-badge" style="color: var(--association-2);">Enfants en Difficulté</span></div>
+            </div>
+            <div class="donor-item">
+                <div class="donor-name">Sophie M.</div>
+                <div class="donor-amount">50€ → pourrait devenir <span id="donor3Amount">100.00€</span> pour <span class="association-badge" style="color: var(--association-3);">Protection de l'Environnement</span></div>
+            </div>
+            <div class="donor-item">
+                <div class="donor-name">Thomas B.</div>
+                <div class="donor-amount">10€ → pourrait devenir <span id="donor4Amount">20.00€</span> pour <span class="association-badge" style="color: var(--association-4);">Refuge Animalier</span></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 Cagnotte Triathlon Performance. Tous les dons seront reversés aux associations sélectionnées.</p>
+            <p>Le multiplicateur sera calculé et appliqué après la course, une fois le temps officiel connu.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Éléments du DOM
+        const multiplierDisplay = document.getElementById('multiplierDisplay');
+        const currentMultiplier = document.getElementById('currentMultiplier');
+        const potentialDonation = document.getElementById('potentialDonation');
+        const donationAmountInput = document.getElementById('donationAmount');
+        const hoursInput = document.getElementById('hours');
+        const minutesInput = document.getElementById('minutes');
+        const secondsInput = document.getElementById('seconds');
+        const updateTimeBtn = document.getElementById('updateTimeBtn');
+        const finalTimeDisplay = document.getElementById('finalTimeDisplay');
+        const finalTime = document.getElementById('finalTime');
+        const finalMultiplier = document.getElementById('finalMultiplier');
+        const timeCategories = document.querySelectorAll('.time-category');
+        const associationOptions = document.querySelectorAll('.association-option');
+        const selectedAssociationInfo = document.getElementById('selected-association-info');
+        const selectedAssociationName = document.getElementById('selected-association-name');
+        
+        // Donateurs
+        const donorAmounts = [
+            document.getElementById('donor1Amount'),
+            document.getElementById('donor2Amount'),
+            document.getElementById('donor3Amount'),
+            document.getElementById('donor4Amount')
+        ];
+        
+        // Valeurs de dons des donateurs (montants de base)
+        const donorBaseAmounts = [25, 15, 50, 10];
+        
+        // Associations sélectionnées par les donateurs (exemple)
+        const donorAssociations = [
+            "Association Cardiaque",
+            "Enfants en Difficulté",
+            "Protection de l'Environnement",
+            "Refuge Animalier"
+        ];
+        
+        // Informations sur les associations
+        const associations = {
+            1: {
+                name: "Association Cardiaque",
+                description: "Soutien à la recherche sur les maladies cardiovasculaires",
+                lydiaLink: "https://lydia-app.com/pot/123456",
+                color: "var(--association-1)"
+            },
+            2: {
+                name: "Enfants en Difficulté",
+                description: "Aide aux enfants défavorisés et à leur éducation",
+                lydiaLink: "https://lydia-app.com/pot/789012",
+                color: "var(--association-2)"
+            },
+            3: {
+                name: "Protection de l'Environnement",
+                description: "Préservation des espaces naturels et biodiversité",
+                lydiaLink: "https://lydia-app.com/pot/345678",
+                color: "var(--association-3)"
+            },
+            4: {
+                name: "Refuge Animalier",
+                description: "Soins et protection des animaux abandonnés",
+                lydiaLink: "https://lydia-app.com/pot/901234",
+                color: "var(--association-4)"
+            }
+        };
+        
+        // Association actuellement sélectionnée
+        let selectedAssociationId = 1;
+        
+        // Fonction pour calculer le multiplicateur basé sur le temps
+        function calculateMultiplier(hours, minutes, seconds) {
+            const totalMinutes = hours * 60 + minutes + seconds / 60;
+            
+            if (totalMinutes < 90) { // Moins de 1h30
+                return 3.00;
+            } else if (totalMinutes < 100) { // Entre 1h30 et 1h40
+                return 2.25;
+            } else if (totalMinutes < 110) { // Entre 1h40 et 1h50
+                return 1.75;
+            } else { // Plus de 1h50
+                return 1.25;
+            }
+        }
+        
+        // Fonction pour formater le temps
+        function formatTime(hours, minutes, seconds) {
+            let timeStr = "";
+            if (hours > 0) timeStr += `${hours}h`;
+            if (minutes > 0 || hours > 0) timeStr += `${minutes.toString().padStart(2, '0')}min`;
+            if (seconds > 0 || (hours === 0 && minutes === 0)) timeStr += `${seconds.toString().padStart(2, '0')}s`;
+            return timeStr;
+        }
+        
+        // Fonction pour mettre à jour l'affichage
+        function updateDisplay() {
+            const hours = parseInt(hoursInput.value) || 0;
+            const minutes = parseInt(minutesInput.value) || 0;
+            const seconds = parseInt(secondsInput.value) || 0;
+            
+            // Calculer le multiplicateur
+            const multiplier = calculateMultiplier(hours, minutes, seconds);
+            
+            // Mettre à jour l'affichage du multiplicateur
+            multiplierDisplay.textContent = multiplier.toFixed(2) + 'x';
+            currentMultiplier.textContent = multiplier.toFixed(2);
+            
+            // Calculer le don potentiel
+            const donationAmount = parseFloat(donationAmountInput.value) || 20;
+            const potentialAmount = donationAmount * multiplier;
+            potentialDonation.textContent = potentialAmount.toFixed(2) + '€';
+            
+            // Mettre à jour les donateurs
+            donorAmounts.forEach((donor, index) => {
+                const potentialDonorAmount = donorBaseAmounts[index] * multiplier;
+                donor.textContent = potentialDonorAmount.toFixed(2) + '€';
+            });
+            
+            // Mettre à jour l'affichage du temps final
+            finalTime.textContent = formatTime(hours, minutes, seconds);
+            finalMultiplier.textContent = multiplier.toFixed(2) + 'x';
+            
+            // Mettre à jour les liens Lydia avec le montant suggéré
+            updateLydiaLinks(donationAmount, multiplier);
+        }
+        
+        // Fonction pour mettre à jour les liens Lydia avec le montant suggéré
+        function updateLydiaLinks(amount, multiplier) {
+            const potentialAmount = amount * multiplier;
+            
+            // Pour chaque association, mettre à jour le lien avec le montant suggéré
+            for (let i = 1; i <= 4; i++) {
+                const link = document.getElementById(`link-assoc-${i}`);
+                // Vous pouvez personnaliser le lien Lydia ici si l'API le permet
+                // Par exemple : https://lydia-app.com/pot/123456?amount=20
+                // Pour l'instant, nous gardons le lien de base
+            }
+        }
+        
+        // Fonction pour sélectionner une catégorie de temps
+        function selectTimeCategory(hours, minutes, seconds) {
+            // Désélectionner toutes les catégories
+            timeCategories.forEach(category => {
+                category.classList.remove('selected');
+            });
+            
+            // Sélectionner la catégorie correspondante
+            timeCategories.forEach(category => {
+                const catHours = parseInt(category.dataset.hours);
+                const catMinutes = parseInt(category.dataset.minutes);
+                const catSeconds = parseInt(category.dataset.seconds);
+                
+                if (catHours === hours && catMinutes === minutes && catSeconds === seconds) {
+                    category.classList.add('selected');
+                }
+            });
+        }
+        
+        // Fonction pour sélectionner une association
+        function selectAssociation(associationId) {
+            // Désélectionner toutes les associations
+            associationOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Sélectionner l'association choisie
+            const selectedOption = document.querySelector(`.association-option[data-association="${associationId}"]`);
+            if (selectedOption) {
+                selectedOption.classList.add('selected');
+            }
+            
+            // Mettre à jour l'association sélectionnée
+            selectedAssociationId = associationId;
+            
+            // Mettre à jour l'affichage des informations
+            const association = associations[associationId];
+            selectedAssociationName.textContent = association.name;
+            selectedAssociationInfo.style.borderLeftColor = association.color;
+            selectedAssociationInfo.style.backgroundColor = association.color.replace(')', ', 0.1)').replace('var(', '');
+        }
+        
+        // Événement pour mettre à jour le temps (simule l'ajout du temps après la course)
+        updateTimeBtn.addEventListener('click', function() {
+            const hours = parseInt(hoursInput.value) || 0;
+            const minutes = parseInt(minutesInput.value) || 0;
+            const seconds = parseInt(secondsInput.value) || 0;
+            
+            // Valider les valeurs
+            if (hours < 0 || minutes < 0 || minutes >= 60 || seconds < 0 || seconds >= 60) {
+                alert("Veuillez entrer un temps valide !");
+                return;
+            }
+            
+            // Mettre à jour l'affichage
+            updateDisplay();
+            
+            // Afficher le temps final
+            finalTimeDisplay.classList.remove('hidden');
+            
+            // Afficher un message de confirmation
+            alert(`Temps enregistré : ${formatTime(hours, minutes, seconds)}\nMultiplicateur appliqué : ${calculateMultiplier(hours, minutes, seconds).toFixed(2)}x\nLes dons seront maintenant calculés avec ce multiplicateur !`);
+        });
+        
+        // Événement pour les catégories de temps
+        timeCategories.forEach(category => {
+            category.addEventListener('click', function() {
+                const hours = parseInt(this.dataset.hours);
+                const minutes = parseInt(this.dataset.minutes);
+                const seconds = parseInt(this.dataset.seconds);
+                
+                // Mettre à jour les champs de saisie
+                hoursInput.value = hours;
+                minutesInput.value = minutes;
+                secondsInput.value = seconds;
+                
+                // Sélectionner la catégorie
+                selectTimeCategory(hours, minutes, seconds);
+                
+                // Mettre à jour l'affichage
+                updateDisplay();
+            });
+        });
+        
+        // Événement pour les associations
+        associationOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                const associationId = parseInt(this.dataset.association);
+                selectAssociation(associationId);
+            });
+        });
+        
+        // Événement pour le champ de don
+        donationAmountInput.addEventListener('input', updateDisplay);
+        
+        // Événements pour les champs de temps
+        hoursInput.addEventListener('input', function() {
+            updateDisplay();
+            selectTimeCategory(parseInt(hoursInput.value) || 0, parseInt(minutesInput.value) || 0, parseInt(secondsInput.value) || 0);
+        });
+        
+        minutesInput.addEventListener('input', function() {
+            updateDisplay();
+            selectTimeCategory(parseInt(hoursInput.value) || 0, parseInt(minutesInput.value) || 0, parseInt(secondsInput.value) || 0);
+        });
+        
+        secondsInput.addEventListener('input', function() {
+            updateDisplay();
+            selectTimeCategory(parseInt(hoursInput.value) || 0, parseInt(minutesInput
